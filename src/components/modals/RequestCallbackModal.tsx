@@ -19,6 +19,7 @@ const CarIcon = ({ className }: { className?: string }) => (
     <path d="M7 11.5l1-3.5h12l1 3.5" />
   </svg>
 );
+import { usePublicContact } from '@/lib/publicContact';
 
 interface RequestCallbackModalProps {
   isOpen: boolean;
@@ -26,6 +27,7 @@ interface RequestCallbackModalProps {
 }
 
 const RequestCallbackModal: React.FC<RequestCallbackModalProps> = ({ isOpen, onClose }) => {
+  const contact = usePublicContact();
   const { toast } = useToast();
   const [phone, setPhone] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -123,7 +125,7 @@ const RequestCallbackModal: React.FC<RequestCallbackModalProps> = ({ isOpen, onC
       console.error('Error submitting callback request:', err);
       toast({
         title: "Something went wrong",
-        description: "Please try again or call us directly on 0330 229 6547",
+        description: contact.phones ? "Please try again or call us directly on 0330 229 6547" : "Please try again, or email support@pandaprotect.co.uk",
         variant: "destructive",
       });
     } finally {

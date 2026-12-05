@@ -10,6 +10,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import BogofOfferSettings from '@/components/dealer-admin/BogofOfferSettings';
 import RelaunchPauseSettings from '@/components/dealer-admin/RelaunchPauseSettings';
+import PublicContactSettings from '@/components/dealer-admin/PublicContactSettings';
 import IntroFreeApprovals from '@/components/dealer-admin/IntroFreeApprovals';
 
 const db = supabase as any;
@@ -95,6 +96,7 @@ const DealerAdminCreditAuthorisations: React.FC = () => {
         <p className="mt-1 text-sm text-muted-foreground">Review dealer requests for 30-day invoicing. Dealers need 3 paid warranties with no cancellations or refunds, an active account and no overdue balance.</p>
       </div>
       <RelaunchPauseSettings />
+      <PublicContactSettings />
       <BogofOfferSettings />
       <IntroFreeApprovals />
       <div className="grid grid-cols-3 gap-3">

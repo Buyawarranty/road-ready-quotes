@@ -9,6 +9,7 @@ import RequestCallbackModal from '@/components/modals/RequestCallbackModal';
 import { pandaLogoUrl as pandaProtectLogo } from '@/lib/pandaLogo';
 import { WhatsAppIcon } from '@/components/icons/WhatsAppIcon';
 import { PANDA_WHATSAPP_URL } from '@/lib/pandaContact';
+import { usePublicContact } from '@/lib/publicContact';
 
 const NAV_ITEMS = [
   { label: "What's covered", to: '/what-is-covered/' },
@@ -22,6 +23,7 @@ export const DealerPublicHeader: React.FC = () => {
   const location = useLocation();
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const [callbackOpen, setCallbackOpen] = React.useState(false);
+  const contact = usePublicContact();
   const [barVisible, setBarVisible] = React.useState(false);
 
   React.useEffect(() => {
@@ -65,20 +67,24 @@ export const DealerPublicHeader: React.FC = () => {
 
               <div className="hidden xl:block"><Popover>
                 <PopoverTrigger asChild>
-                  <Button variant="ghost" className="public-header-call" aria-label="Open call options">
-                    <Phone aria-hidden="true" /> Call Us
+                  <Button variant="ghost" className="public-header-call" aria-label={contact.phones ? 'Open call options' : 'Open contact options'}>
+                    {contact.phones ? <><Phone aria-hidden="true" /> Call Us</> : <><PhoneCall aria-hidden="true" /> Contact Us</>}
                   </Button>
                 </PopoverTrigger>
                 <PopoverContent align="end" sideOffset={10} className="public-call-menu">
                   <div className="public-call-hours"><Clock3 aria-hidden="true" /> Mon-Sat 9am to 6pm</div>
-                  <a href="tel:03302296547" className="public-call-option">
-                    <Phone aria-hidden="true" />
-                    <span><strong>Call Us</strong><small>0330 229 6547</small></span>
-                  </a>
-                  <a href={PANDA_WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="public-whatsapp-option">
-                    <WhatsAppIcon size={20} />
-                    <span><strong>WhatsApp Us</strong><small>Start a chat</small></span>
-                  </a>
+                  {contact.phones && (
+                    <a href="tel:03302296547" className="public-call-option">
+                      <Phone aria-hidden="true" />
+                      <span><strong>Call Us</strong><small>0330 229 6547</small></span>
+                    </a>
+                  )}
+                  {contact.whatsapp && (
+                    <a href={PANDA_WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="public-whatsapp-option">
+                      <WhatsAppIcon size={20} />
+                      <span><strong>WhatsApp Us</strong><small>Start a chat</small></span>
+                    </a>
+                  )}
                   <Button type="button" variant="ghost" className="public-callback-option" onClick={() => setCallbackOpen(true)}>
                     <PhoneCall aria-hidden="true" />
                     <span><strong>Request Call-Back</strong><small>We'll call you back</small></span>
@@ -120,8 +126,8 @@ export const DealerPublicHeader: React.FC = () => {
 
                   <div className="public-mobile-contact">
                     <div className="public-call-hours"><Clock3 aria-hidden="true" /> Mon-Sat 9am to 6pm</div>
-                    <a href="tel:03302296547" className="public-call-option"><Phone aria-hidden="true" /><span><strong>Call Us</strong><small>0330 229 6547</small></span></a>
-                    <a href={PANDA_WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="public-whatsapp-option"><WhatsAppIcon size={20} /><span><strong>WhatsApp Us</strong><small>Start a chat</small></span></a>
+                    {contact.phones && <a href="tel:03302296547" className="public-call-option"><Phone aria-hidden="true" /><span><strong>Call Us</strong><small>0330 229 6547</small></span></a>}
+                    {contact.whatsapp && <a href={PANDA_WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="public-whatsapp-option"><WhatsAppIcon size={20} /><span><strong>WhatsApp Us</strong><small>Start a chat</small></span></a>}
                     <Button type="button" variant="ghost" className="public-callback-option" onClick={openCallback}><PhoneCall aria-hidden="true" /><span><strong>Request Call-Back</strong><small>We'll call you back</small></span></Button>
                   </div>
 
@@ -147,14 +153,14 @@ export const DealerPublicHeader: React.FC = () => {
             Trade Warranties for Your Customers
           </p>
           <div className="flex gap-2">
-            <a
+            {contact.phones && <a
               href="tel:03302296547"
               className="min-w-0 flex-1 whitespace-nowrap bg-white border-2 border-crm-green-deep text-crm-green-deep font-bold py-3 rounded-xl text-sm flex items-center justify-center gap-1.5 shadow-sm transition-colors"
               aria-label="Call us"
             >
               <Phone className="w-4 h-4" aria-hidden="true" />
               Call Us
-            </a>
+            </a>}
             <Link
               to="/dealer-portal/signup"
               className="min-w-0 flex-1 whitespace-nowrap bg-brand-orange hover:bg-brand-orange/90 text-white font-bold py-3 rounded-xl text-sm flex items-center justify-center gap-1.5 shadow-md transition-colors"

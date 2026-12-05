@@ -8,6 +8,7 @@ import { EmailClearInput } from '@/components/auth/EmailClearInput';
 import { useToast } from '@/hooks/use-toast';
 import { SEOHead } from '@/components/SEOHead';
 import { DealerPublicHeader } from '@/components/dealer/DealerPublicHeader';
+import { usePublicContact } from '@/lib/publicContact';
 import { isAdminRole } from '@/lib/adminRoles';
 import { readDealerImpersonation } from '@/hooks/useDealerImpersonation';
 import { dealerLoginTarget } from '@/lib/dealerJourneyState';
@@ -27,6 +28,7 @@ import {
 } from 'lucide-react';
 
 const DealerLogin = () => {
+  const contact = usePublicContact();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -265,10 +267,17 @@ const DealerLogin = () => {
             <p className="text-center text-xs text-gray-500 mt-2">Takes less than 60 seconds. No card required.</p>
 
             <div className="mt-6 pt-5 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm">
-              <a href="tel:03302296547" className="inline-flex items-center gap-1.5 text-gray-700 hover:text-gray-900">
-                <Phone className="w-4 h-4 text-orange-500" />
-                Dealer support · 0330 229 6547
-              </a>
+              {contact.phones ? (
+                <a href="tel:03302296547" className="inline-flex items-center gap-1.5 text-gray-700 hover:text-gray-900">
+                  <Phone className="w-4 h-4 text-orange-500" />
+                  Dealer support · 0330 229 6547
+                </a>
+              ) : (
+                <Link to="/contact-us/" className="inline-flex items-center gap-1.5 text-gray-700 hover:text-gray-900">
+                  <HelpCircle className="w-4 h-4 text-orange-500" />
+                  Dealer support
+                </Link>
+              )}
               <Link to="/dealer-portal/" className="inline-flex items-center gap-1 text-gray-500 hover:text-gray-800">
                 <HelpCircle className="w-4 h-4" />
                 What is the dealer portal?

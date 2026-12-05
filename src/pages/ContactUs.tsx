@@ -16,6 +16,7 @@ import { SEOHead } from '@/components/SEOHead';
 import { DealerPublicHeader } from '@/components/dealer/DealerPublicHeader';
 import { WhatsAppIcon } from '@/components/icons/WhatsAppIcon';
 import { PANDA_WHATSAPP_URL } from '@/lib/pandaContact';
+import { usePublicContact } from '@/lib/publicContact';
 import { CLAIMS_PHONE, CLAIMS_PHONE_TEL } from '@/lib/contactNumbers';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -42,6 +43,7 @@ const ContactUs = () => {
   const [file, setFile] = useState<File | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isCallbackSubmitting, setIsCallbackSubmitting] = useState(false);
+  const contact = usePublicContact();
   const [isDragging, setIsDragging] = useState(false);
 
   const isOpenNow = useMemo(() => {
@@ -154,19 +156,21 @@ const ContactUs = () => {
       setCallbackData({ phone: '', preferredTime: 'Anytime' });
     } catch (error) {
       console.error('Callback request error:', error);
-      toast({ title: 'Request not sent', description: 'Please call us on 0330 229 6547.', variant: 'destructive' });
+      toast({ title: 'Request not sent', description: contact.phones ? 'Please call us on 0330 229 6547.' : 'Please try again, or email support@pandaprotect.co.uk.', variant: 'destructive' });
     } finally {
       setIsCallbackSubmitting(false);
     }
   };
 
-  const availability = isOpenNow ? 'We’re open — call us now' : 'We’re closed right now — call back during opening hours';
+  const availability = !contact.phones
+    ? 'We reply within 1–2 business days'
+    : isOpenNow ? 'We’re open — call us now' : 'We’re closed right now — call back during opening hours';
 
   return (
     <>
       <SEOHead
         title="Contact Panda Protect | Warranty Support & Claims"
-        description="Contact Panda Protect for warranty support, claims help, WhatsApp assistance or a callback from our friendly UK team."
+        description="Contact Panda Protect for warranty support, claims help or a callback from our friendly UK team."
       />
       <DealerPublicHeader />
 
@@ -179,13 +183,13 @@ const ContactUs = () => {
               Whether you have a question, need to make a claim, or just want to chat about your warranty options — our friendly team is ready to help.
             </p>
 
-            <div className="contact-channel-grid">
+            <div className="contact-channel-grid" style={contact.whatsapp ? undefined : { gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))' }}>
               <article className="contact-channel-card">
                 <div className="contact-channel-heading">
                   <span className="contact-icon contact-icon-orange"><Phone /></span>
                   <div><h2>Customer support</h2><p>Quotes, cover questions and anything about your policy.</p></div>
                 </div>
-                <a className="contact-detail-link" href="tel:03302296547"><Phone />0330 229 6547</a>
+                {contact.phones && <a className="contact-detail-link" href="tel:03302296547"><Phone />0330 229 6547</a>}
                 <a className="contact-detail-link" href="mailto:support@pandaprotect.co.uk"><Mail />support@pandaprotect.co.uk</a>
                 <Button asChild className="contact-action contact-action-orange"><a href="mailto:support@pandaprotect.co.uk">Email us <ArrowRight /></a></Button>
                 <p className="contact-availability"><Clock3 />{availability}</p>
@@ -196,13 +200,13 @@ const ContactUs = () => {
                   <span className="contact-icon contact-icon-orange"><FileText /></span>
                   <div><h2>Claims &amp; repairs</h2><p>Start a claim or check progress with our claims team.</p></div>
                 </div>
-                <a className="contact-detail-link" href={CLAIMS_PHONE_TEL}><Phone />Claims Helpline {CLAIMS_PHONE}</a>
+                {contact.phones && <a className="contact-detail-link" href={CLAIMS_PHONE_TEL}><Phone />Claims Helpline {CLAIMS_PHONE}</a>}
                 <a className="contact-detail-link" href="mailto:support@pandaprotect.co.uk?subject=Panda%20Protect%20claim%20help"><Mail />support@pandaprotect.co.uk</a>
                 <Button asChild className="contact-action contact-action-navy"><Link to="/make-a-claim">Make a claim <ArrowRight /></Link></Button>
                 <p className="contact-availability"><Clock3 />{availability}</p>
               </article>
 
-              <article className="contact-channel-card">
+              {contact.whatsapp && <article className="contact-channel-card">
                 <div className="contact-channel-heading">
                   <span className="contact-icon contact-icon-green"><WhatsAppIcon size={16} /></span>
                   <div><h2>WhatsApp</h2><p>Quick question? Message us and we'll be right with you.</p></div>
@@ -210,12 +214,14 @@ const ContactUs = () => {
                 <Button asChild className="contact-action contact-action-green"><a href={PANDA_WHATSAPP_URL} target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={16} /> Start chat <ArrowRight /></a></Button>
                 <a className="contact-email-shortcut" href="mailto:support@pandaprotect.co.uk">Email us</a>
                 <p className="contact-availability"><Clock3 />Replies during opening hours</p>
-              </article>
+              </article>}
             </div>
 
             <div className="contact-hours-strip">
-              <span><Clock3 />Speak to our UK team – Lines open 9am to 6pm, Monday to Saturday.</span>
-              <span><Clock3 />Claims &amp; repairs: Monday – Friday · 9am to 5pm</span>
+              {contact.phones ? <>
+                <span><Clock3 />Speak to our UK team – Lines open 9am to 6pm, Monday to Saturday.</span>
+                <span><Clock3 />Claims &amp; repairs: Monday – Friday · 9am to 5pm</span>
+              </> : <span><Clock3 />Our UK team replies Monday to Saturday, 9am to 6pm.</span>}
               <span className="contact-rating">Excellent <strong>★★★★★</strong></span>
             </div>
           </div>
@@ -304,7 +310,7 @@ const ContactUs = () => {
 
         <section className="contact-location-section">
           <div className="contact-shell contact-location-grid">
-            <article><Clock3 /><div><h2>Opening hours</h2><p>Speak to our UK team – Lines open 9am to 6pm, Monday to Saturday.</p><p>Claims &amp; repairs: Monday – Friday, 9am to 5pm</p></div></article>
+            <article><Clock3 /><div><h2>Opening hours</h2><p>{contact.phones ? 'Speak to our UK team – Lines open 9am to 6pm, Monday to Saturday.' : 'Our UK team replies 9am to 6pm, Monday to Saturday.'}</p><p>Claims &amp; repairs: Monday – Friday, 9am to 5pm</p></div></article>
             <article><MapPin /><div><h2>Postal address</h2><p>Buy A Warranty Limited, Warranty House, 62 Berkhamsted Avenue, Wembley, London, HA9 6DT, United Kingdom</p></div></article>
           </div>
         </section>

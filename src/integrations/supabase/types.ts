@@ -12372,6 +12372,31 @@ export type Database = {
         }
         Relationships: []
       }
+      public_contact_settings: {
+        Row: {
+          id: number
+          phones_enabled: boolean
+          updated_at: string
+          updated_by: string | null
+          whatsapp_enabled: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          id?: number
+          phones_enabled?: boolean
+          updated_at?: string
+          updated_by?: string | null
+          whatsapp_enabled?: boolean
+        }
+        Update: {
+          id?: number
+          phones_enabled?: boolean
+          updated_at?: string
+          updated_by?: string | null
+          whatsapp_enabled?: boolean
+        }
+        Relationships: []
+      }
       quote_data: {
         Row: {
           created_at: string

@@ -41,6 +41,7 @@ import pandaDealerPhoto from '@/assets/panda-dealer-details.webp';
 import pandaCustomerPhoto from '@/assets/panda-customer-docs.webp';
 import pandaHeroImage from '@/assets/panda-hero-optimized.webp';
 import { PANDA_WHATSAPP_URL } from '@/lib/pandaContact';
+import { usePublicContact } from '@/lib/publicContact';
 import { WhatsAppIcon } from '@/components/icons/WhatsAppIcon';
 
 const HOME_FAQS: { q: string; a: string }[] = [
@@ -159,6 +160,7 @@ const COVERAGE_ROWS = [
 
 const DealerHome = () => {
   const [callbackOpen, setCallbackOpen] = useState(false);
+  const contact = usePublicContact();
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [openService, setOpenService] = useState<number | null>(0);
   const [openCoverage, setOpenCoverage] = useState<number | null>(null);
@@ -233,25 +235,29 @@ const DealerHome = () => {
 
             <div className="home-contact-card">
               <div className="home-contact-row">
-                <a href="tel:03302296547" className="home-contact-phone">
-                  <span className="home-contact-icon"><Phone aria-hidden="true" /></span>
-                  0330 229 6547
-                </a>
-                <span className="home-contact-divider" aria-hidden="true" />
+                {contact.phones && (<>
+                  <a href="tel:03302296547" className="home-contact-phone">
+                    <span className="home-contact-icon"><Phone aria-hidden="true" /></span>
+                    0330 229 6547
+                  </a>
+                  <span className="home-contact-divider" aria-hidden="true" />
+                </>)}
                 <button type="button" className="home-contact-callback" onClick={() => setCallbackOpen(true)}>
                   Request a callback <ArrowRight aria-hidden="true" />
                 </button>
               </div>
-              <a
-                href={PANDA_WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="home-contact-whatsapp"
-              >
-                <WhatsAppIcon size={17} />
-                Chat with us on WhatsApp
-              </a>
-              <p className="home-contact-note">Speak to our UK team – Lines open 9am to 6pm, Monday to Saturday.</p>
+              {contact.whatsapp && (
+                <a
+                  href={PANDA_WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="home-contact-whatsapp"
+                >
+                  <WhatsAppIcon size={17} />
+                  Chat with us on WhatsApp
+                </a>
+              )}
+              <p className="home-contact-note">{contact.phones ? 'Speak to our UK team – Lines open 9am to 6pm, Monday to Saturday.' : 'Leave your number and our UK team will be in touch.'}</p>
             </div>
           </div>
 
@@ -597,16 +603,18 @@ const DealerHome = () => {
           <p>Talk to our dealer team about exclusive motor trade warranty deals and onboarding.</p>
           <div>
             <Button asChild className="home-primary-button"><Link to="/dealer-portal/signup">Dealer programme sign up <ArrowRight aria-hidden="true" /></Link></Button>
-            <a href="tel:03302296547"><Phone aria-hidden="true" />0330 229 6547</a>
-            <a
-              href={PANDA_WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="home-closing-whatsapp"
-            >
-              <WhatsAppIcon size={17} />
-              WhatsApp us
-            </a>
+            {contact.phones && <a href="tel:03302296547"><Phone aria-hidden="true" />0330 229 6547</a>}
+            {contact.whatsapp && (
+              <a
+                href={PANDA_WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="home-closing-whatsapp"
+              >
+                <WhatsAppIcon size={17} />
+                WhatsApp us
+              </a>
+            )}
             <a href="mailto:dealers@pandaprotect.co.uk" className="sr-only"><Mail aria-hidden="true" />dealers@pandaprotect.co.uk</a>
           </div>
         </div>
