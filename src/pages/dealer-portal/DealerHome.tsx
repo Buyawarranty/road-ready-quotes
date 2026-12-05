@@ -40,7 +40,7 @@ const coveredPartsImage = programmeBannerAsset.url;
 import pandaDealerPhoto from '@/assets/panda-dealer-details.webp';
 import pandaCustomerPhoto from '@/assets/panda-customer-docs.webp';
 import pandaHeroImage from '@/assets/panda-hero-optimized.webp';
-import { PANDA_WHATSAPP_URL } from '@/lib/pandaContact';
+import { PANDA_WHATSAPP_URL, PANDA_CONTACT_EMAIL, PANDA_CONTACT_MAILTO } from '@/lib/pandaContact';
 import { usePublicContact } from '@/lib/publicContact';
 import { WhatsAppIcon } from '@/components/icons/WhatsAppIcon';
 
@@ -615,7 +615,7 @@ const DealerHome = () => {
                 WhatsApp us
               </a>
             )}
-            <a href="mailto:dealers@pandaprotect.co.uk" className="sr-only"><Mail aria-hidden="true" />dealers@pandaprotect.co.uk</a>
+            <a href={PANDA_CONTACT_MAILTO}><Mail aria-hidden="true" />{PANDA_CONTACT_EMAIL}</a>
           </div>
         </div>
       </section>

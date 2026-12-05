@@ -12,4 +12,5 @@
 # Partner guide updates
 - Bump PARTNER_GUIDE_VERSION in partnerGuideVersion.ts when the guide changes for partner developers; emails go only through partner-admin send_guide_update and are logged in partner_guide_update_emails, keeping version tracking accurate.
 # Relaunch pause
+- Public contact delivery uses publicContactRouting for page links, submissions and forwards; keep it separate from transactional identities to prevent enquiry diversion changing receipts or login recipients.
 - The Super Admin switch in dealer_relaunch_pause is read through relaunchPause.ts by every function that starts a new warranty (dealer-create-checkout, partner-checkout, dealer-api-v1 POST /warranties) and by the sign-up acknowledgement; payment completion, webhooks, claims and cancellations never check it, so cover already bought is always fulfilled. An unreadable switch counts as off, and all pause wording comes from that file so screens, emails and refusals match.

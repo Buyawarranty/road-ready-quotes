@@ -1,7 +1,8 @@
-import { resendFetch, polishResend } from "../_shared/emailPolish.ts";
+import { resendFetch } from "../_shared/emailPolish.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts"
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
-import { resolveBrand, brandFrom } from '../_shared/brand.ts'
+import { resolveBrand } from '../_shared/brand.ts'
+import { contactNotification } from '../_shared/publicContactRouting.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -50,27 +51,8 @@ serve(async (req) => {
       );
     }
 
-    const brand = resolveBrand(req, { record: submission });
-
-    // Prepare email content
-    let emailHtml = `
-      <h3>New Contact Submission (Forwarded)</h3>
-      <p><strong>Name:</strong> ${submission.name}</p>
-      <p><strong>Email:</strong> ${submission.email}</p>
-      <p><strong>Phone:</strong> ${submission.phone || 'Not provided'}</p>
-      <p><strong>Submitted:</strong> ${new Date(submission.created_at).toLocaleString()}</p>
-      
-      <h4>Message:</h4>
-      <p>${submission.message || 'No message provided'}</p>
-    `;
-
-    if (submission.file_url && submission.file_name) {
-      emailHtml += `
-        <h4>Attachment:</h4>
-        <p>File: ${submission.file_name}</p>
-        <p>Download: <a href="${submission.file_url}">${submission.file_name}</a></p>
-      `;
-    }
+    const brand = resolveBrand(null, { record: submission });
+    const payload = contactNotification(brand, submission, !submission.email);
 
     // Send email to support team
     const emailResponse = await resendFetch('https://api.resend.com/emails', {
@@ -80,10 +62,8 @@ serve(async (req) => {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        from: brandFrom(brand, 'Team', 'support'),
-        to: [brand.supportEmail],
-        subject: `[FORWARDED] New Contact from ${submission.name}`,
-        html: emailHtml,
+        ...payload,
+        subject: `[Forwarded] ${payload.subject}`,
       }),
     });
 

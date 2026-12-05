@@ -12,6 +12,7 @@ import { supabase } from '@/integrations/supabase/client';
 import pandaMechanicFix from '@/assets/panda-mechanic-fix.png';
 import MileageSlider from '@/components/MileageSlider';
 import { CLAIMS_PHONE, CLAIMS_PHONE_TEL } from '@/lib/contactNumbers';
+import { PANDA_CONTACT_EMAIL, PANDA_CONTACT_MAILTO } from '@/lib/pandaContact';
 
 const Claims = () => {
   const { toast } = useToast();
@@ -279,7 +280,7 @@ Additional Information: ${formData.additionalInfo}
 
       toast({
         title: "✓ Claim Submitted!",
-        description: "We'll review and respond Monday–Friday, 9 AM–5 PM. You can also email our claims team on claims@pandaprotect.co.uk. Thank you!",
+        description: `We'll review and respond Monday–Friday, 9 AM–5 PM. You can also email our claims team on ${PANDA_CONTACT_EMAIL}. Thank you!`,
         className: "bg-green-600 text-white border-green-700 [&>div]:text-white",
       });
 
@@ -303,7 +304,7 @@ Additional Information: ${formData.additionalInfo}
       console.error('Submission error:', error);
       toast({
         title: "Submission Failed",
-        description: error.message || `Please try again or call the Claims Helpline on ${CLAIMS_PHONE}.`,
+        description: error.message || `Please try again or email ${PANDA_CONTACT_EMAIL}.`,
         variant: "destructive",
       });
     } finally {
@@ -324,7 +325,7 @@ Additional Information: ${formData.additionalInfo}
         <section className="bg-white py-16 lg:py-24 px-4">
           <div className="max-w-4xl mx-auto text-center">
             <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
-              Making a Claim
+              Panda Protect — making a claim
             </h1>
             <p className="text-xl lg:text-2xl font-semibold text-orange-600 mb-8">
               Simple, Supportive and Stress Free
@@ -389,7 +390,7 @@ Additional Information: ${formData.additionalInfo}
               <p className="text-lg text-gray-700 mb-8 font-medium">Choose your preferred way to contact us:</p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
                 <a 
-                  href="mailto:claims@pandaprotect.co.uk"
+                  href={PANDA_CONTACT_MAILTO}
                   className="group block p-8 bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 border-2 border-orange-100 hover:border-orange-300 hover:-translate-y-1"
                 >
                   <div className="flex items-center gap-4 mb-4">
@@ -401,7 +402,7 @@ Additional Information: ${formData.additionalInfo}
                       <p className="text-sm text-gray-500">Send us your claim details</p>
                     </div>
                   </div>
-                  <p className="text-lg font-semibold text-orange-500 group-hover:text-orange-600 transition-colors duration-300">claims@pandaprotect.co.uk</p>
+                  <p className="break-all text-lg font-semibold text-orange-500 group-hover:text-orange-600 transition-colors duration-300">{PANDA_CONTACT_EMAIL}</p>
                   <p className="text-sm text-green-600 font-medium mt-3">We respond as quickly as possible during working hours.</p>
                 </a>
 

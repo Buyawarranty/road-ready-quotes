@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { DealerPublicHeader } from '@/components/dealer/DealerPublicHeader';
 import { Button } from '@/components/ui/button';
+import { PANDA_CONTACT_EMAIL, PANDA_CONTACT_MAILTO } from '@/lib/pandaContact';
 
 /**
  * Generic trade-only landing page.
@@ -65,7 +66,7 @@ const ROUTE_COPY: Record<string, RouteCopy> = {
     title: 'Cancel or amend a dealer-issued warranty',
     subtitle: 'For dealers managing their issued policies.',
     intro:
-      'Dealer-issued warranty cancellations and amendments are handled inside the dealer portal. If you need help, email support@pandaprotect.co.uk and we will action it the same working day.',
+      `Dealer-issued warranty cancellations and amendments are handled inside the dealer portal. If you need help, email ${PANDA_CONTACT_EMAIL} with Panda Protect in the subject.`,
   },
   '/warranty-transfer': {
     title: 'Transfer cover when a vehicle changes hands',
@@ -77,13 +78,13 @@ const ROUTE_COPY: Record<string, RouteCopy> = {
     title: 'Talk to the Panda Protect trade team',
     subtitle: 'We support UK motor dealers — not retail buyers.',
     intro:
-      'Whether you want to join the programme, ask about cover, or need help on an existing policy, email support@pandaprotect.co.uk and we will be back to you on the same working day.',
+      `Whether you want to join the programme, ask about cover, or need help on an existing policy, email ${PANDA_CONTACT_EMAIL} with Panda Protect in the subject.`,
   },
   '/complaints': {
     title: 'Complaints handling for dealers',
     subtitle: 'How to raise a concern with Panda Protect.',
     intro:
-      'If you are a dealer or end customer with a concern about a Panda Protect product, please email support@pandaprotect.co.uk with the policy or registration number. We acknowledge complaints within one working day and aim to resolve within 14 days.',
+      `If you are a dealer or end customer with a concern about a Panda Protect product, please email ${PANDA_CONTACT_EMAIL} with Panda Protect and the policy or registration number. We acknowledge complaints within one working day and aim to resolve within 14 days.`,
   },
   '/warranty-plan': {
     title: 'Panda Protect dealer warranty plans',
@@ -149,7 +150,7 @@ const ROUTE_COPY: Record<string, RouteCopy> = {
     title: 'Dealer FAQ',
     subtitle: 'Common questions from motor trade dealers.',
     intro:
-      'Quick answers for dealers thinking about joining the Panda Protect programme. For anything specific to your business, email support@pandaprotect.co.uk.',
+      `Quick answers for dealers thinking about joining the Panda Protect programme. For anything specific to your business, email ${PANDA_CONTACT_EMAIL} with Panda Protect in the subject.`,
   },
 };
 
@@ -293,9 +294,9 @@ const TradeOnlyPage: React.FC = () => {
                 </Link>
               </Button>
               <Button asChild size="lg" variant="outline" className="text-base border-white/70 bg-white text-foreground hover:bg-white/90">
-                <a href="mailto:support@pandaprotect.co.uk">
+                <a href={PANDA_CONTACT_MAILTO}>
                   <Mail className="mr-2 h-5 w-5" />
-                  support@pandaprotect.co.uk
+                  Email Panda Protect
                 </a>
               </Button>
             </div>
@@ -439,7 +440,7 @@ const TradeOnlyPage: React.FC = () => {
                 </Link>
               </Button>
               <Button asChild size="lg" variant="outline" className="text-base">
-                <a href="mailto:support@pandaprotect.co.uk">
+                <a href={PANDA_CONTACT_MAILTO}>
                   <Mail className="mr-2 h-5 w-5" />
                   Email the trade team
                 </a>
@@ -456,8 +457,8 @@ const TradeOnlyPage: React.FC = () => {
             </p>
             <p>
               Dealer support:{' '}
-              <a className="text-primary hover:underline" href="mailto:support@pandaprotect.co.uk">
-                support@pandaprotect.co.uk
+              <a className="break-all text-primary hover:underline" href={PANDA_CONTACT_MAILTO}>
+                {PANDA_CONTACT_EMAIL}
               </a>
             </p>
           </div>

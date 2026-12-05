@@ -1,7 +1,8 @@
 import React from 'react';
 import { Star, Phone, Mail } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/icons/WhatsAppIcon';
-import { PANDA_WHATSAPP_URL } from '@/lib/pandaContact';
+import { PANDA_WHATSAPP_URL, PANDA_CONTACT_EMAIL, PANDA_CONTACT_MAILTO } from '@/lib/pandaContact';
+import { usePublicContact } from '@/lib/publicContact';
 import { CLAIMS_PHONE, CLAIMS_PHONE_TEL } from '@/lib/contactNumbers';
 import { Link, useLocation } from 'react-router-dom';
 import { OptimizedImage } from '@/components/OptimizedImage';
@@ -11,6 +12,7 @@ import FooterCompanyDetails from '@/components/FooterCompanyDetails';
 const pagesWithOwnCTA = ['/warranty-types/vans-warranty', '/warranty-types/vans-warranty/', '/faq/traders', '/faq/traders/', '/contact-us', '/contact-us/'];
 
 const WebsiteFooter = () => {
+  const contact = usePublicContact();
   const location = useLocation();
   const path = location.pathname.replace(/\/+$/, '') || '/';
   const staticFooterPaths = new Set([
@@ -59,13 +61,13 @@ const WebsiteFooter = () => {
             >
               Get your free quote
             </button>
-            <a 
+            {contact.phones && <a 
               href="tel:03302296547" 
               className="text-white font-semibold text-lg hover:text-white/80 transition-colors flex items-center gap-2"
             >
               <Phone className="w-5 h-5" />
               0330 229 6547
-            </a>
+            </a>}
           </div>
         </div>
       </section>
@@ -79,21 +81,21 @@ const WebsiteFooter = () => {
               Need advice? Have any questions?
             </h2>
             <div className="flex flex-col sm:flex-row items-center justify-center space-y-2 sm:space-y-0 sm:space-x-6">
-              <a 
+              {contact.phones && <a 
                 href="tel:03302296547" 
                 className="flex items-center text-sm font-semibold text-[#eb4b00] hover:text-[#d63f00] transition-colors"
               >
                 <Phone className="w-4 h-4 mr-1.5" />
                 Call us: 0330 229 6547
-              </a>
+              </a>}
               <a 
-                href="mailto:support@pandaprotect.co.uk" 
+                href={PANDA_CONTACT_MAILTO}
                 className="flex items-center text-sm font-semibold text-[#eb4b00] hover:text-[#d63f00] transition-colors"
               >
                 <Mail className="w-4 h-4 mr-1.5" />
-                support@pandaprotect.co.uk
+                {PANDA_CONTACT_EMAIL}
               </a>
-              <a 
+              {contact.whatsapp && <a 
                 href={PANDA_WHATSAPP_URL} 
                 target="_blank"
                 rel="noopener noreferrer"
@@ -101,7 +103,7 @@ const WebsiteFooter = () => {
               >
                 <WhatsAppIcon size={16} className="mr-1.5" />
                 WhatsApp Us
-              </a>
+              </a>}
             </div>
           </div>
 
@@ -157,18 +159,18 @@ const WebsiteFooter = () => {
                     </li>
                   </ul>
                 </div>
-                <div>
+                {contact.phones && <div>
                   <p className="font-semibold text-gray-900">Sales Enquiries:</p>
                   <a href="tel:03302296547" className="text-lg font-bold text-[#eb4b00] hover:underline">0330 229 6547</a>
-                </div>
+                </div>}
                 <div>
                   <p className="font-semibold text-gray-900">Contact Claims:</p>
-                  <a href={CLAIMS_PHONE_TEL} className="text-lg font-bold text-[#eb4b00] hover:underline block">{CLAIMS_PHONE}</a>
-                  <a href="mailto:claims@pandaprotect.co.uk" className="text-[#eb4b00] font-bold hover:underline break-all">claims@pandaprotect.co.uk</a>
+                  {contact.phones && <a href={CLAIMS_PHONE_TEL} className="text-lg font-bold text-[#eb4b00] hover:underline block">{CLAIMS_PHONE}</a>}
+                  <a href={PANDA_CONTACT_MAILTO} className="font-bold hover:underline break-all text-primary">{PANDA_CONTACT_EMAIL}</a>
                 </div>
                 <div>
                   <p className="font-semibold text-gray-900">Email Support:</p>
-                  <a href="mailto:support@pandaprotect.co.uk" className="text-[#eb4b00] font-bold hover:underline">support@pandaprotect.co.uk</a>
+                  <a href={PANDA_CONTACT_MAILTO} className="font-bold hover:underline break-all text-primary">{PANDA_CONTACT_EMAIL}</a>
                 </div>
               </div>
             </div>

@@ -8,6 +8,7 @@ import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
 import { format } from 'date-fns';
 import { Search, Download, Eye, FileText, Phone, Mail, Forward } from 'lucide-react';
+import { PANDA_CONTACT_EMAIL } from '@/lib/pandaContact';
 
 interface ContactSubmission {
   id: string;
@@ -128,7 +129,7 @@ const ContactSubmissionsTab = () => {
 
       toast({
         title: "Success",
-        description: "Contact email forwarded successfully to support@pandaprotect.co.uk",
+        description: `Contact email forwarded successfully to ${PANDA_CONTACT_EMAIL}`,
       });
     } catch (error) {
       console.error('Error forwarding contact email:', error);
@@ -325,7 +326,7 @@ const ContactSubmissionsTab = () => {
                       variant="outline"
                       size="sm"
                       onClick={() => forwardContactEmail(submission.id)}
-                      title="Forward email to support@pandaprotect.co.uk"
+                      title={`Forward email to ${PANDA_CONTACT_EMAIL}`}
                     >
                       <Forward className="w-4 h-4 mr-1" />
                       Forward

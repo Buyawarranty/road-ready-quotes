@@ -137,3 +137,5 @@
 - [x] Add a clearly labelled Download button beside Copy guide / Export guide (PDF) on the Partners page, saving the same guide PDF.
 
 - [x] Relaunch pause: Super Admin switch (Admin dashboard, Credit authorisations), sign-up becomes "register your interest" with the relaunch message, signed-in dealers see the relaunch notice instead of the new-quote journey, and dealer checkout, partner checkout and the dealer API refuse new warranties on the server. Pause switched ON 5 Dec 2026. Sign-up page checked on desktop and phone; the signed-in dealer notice and checkout refusal still need a real dealer sign-in after publishing.
+
+- [x] Divert public contact links, form enquiries, callbacks and staff forwards to the requested claims inbox with prominent Panda Protect identification; preserve transactional recipients and callback alerts. Six routing tests pass; desktop/320/393px form submission and saved row verified, Resend confirms delivery, callback storage/send verified and exact test rows removed. Frontend publication remains the user’s action.

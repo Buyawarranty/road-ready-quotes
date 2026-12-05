@@ -20,6 +20,7 @@ const CarIcon = ({ className }: { className?: string }) => (
   </svg>
 );
 import { usePublicContact } from '@/lib/publicContact';
+import { PANDA_CONTACT_EMAIL } from '@/lib/pandaContact';
 
 interface RequestCallbackModalProps {
   isOpen: boolean;
@@ -82,22 +83,10 @@ const RequestCallbackModal: React.FC<RequestCallbackModalProps> = ({ isOpen, onC
     setError('');
 
     try {
-      const { error: insertError } = await supabase
-        .from('abandoned_carts')
-        .insert({
-          phone: phone.trim(),
-          email: `callback_${Date.now()}@callback.temp`,
-          step_abandoned: 0,
-          contact_status: 'new',
-          contact_notes: `[${new Date().toLocaleDateString('en-GB')} - System] Urgent callback requested from homepage`,
-          full_name: 'Callback Request',
-          cart_metadata: {
-            source: 'homepage_callback',
-            priority: 'urgent',
-            request_type: 'urgent_callback',
-            phone_type: phoneValidation.type
-          }
-        });
+      const { error: insertError } = await supabase.functions.invoke('submit-contact', {
+        body: { brand: 'pandaprotect', callback: true, name: 'Callback request',
+          phone: phone.trim(), message: 'Callback requested from homepage', source: 'homepage_callback' },
+      });
 
       if (insertError) throw insertError;
 
@@ -125,7 +114,7 @@ const RequestCallbackModal: React.FC<RequestCallbackModalProps> = ({ isOpen, onC
       console.error('Error submitting callback request:', err);
       toast({
         title: "Something went wrong",
-        description: contact.phones ? "Please try again or call us directly on 0330 229 6547" : "Please try again, or email support@pandaprotect.co.uk",
+        description: `Please try again, or email ${PANDA_CONTACT_EMAIL}`,
         variant: "destructive",
       });
     } finally {

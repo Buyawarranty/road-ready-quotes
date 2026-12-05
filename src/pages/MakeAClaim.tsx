@@ -20,12 +20,13 @@ import {
 } from 'lucide-react';
 import { DealerPublicHeader } from '@/components/dealer/DealerPublicHeader';
 import { Button } from '@/components/ui/button';
-import { PANDA_WHATSAPP_URL } from '@/lib/pandaContact';
+import { PANDA_WHATSAPP_URL, PANDA_CONTACT_EMAIL, PANDA_CONTACT_MAILTO } from '@/lib/pandaContact';
+import { usePublicContact } from '@/lib/publicContact';
 import { CLAIMS_PHONE, CLAIMS_PHONE_TEL } from '@/lib/contactNumbers';
 
 const PLATINUM_PDF = platinumPlanDoc.url;
 const TANDC_PDF = termsDoc.url;
-const CLAIMS_EMAIL = 'claims@pandaprotect.co.uk';
+const CLAIMS_EMAIL = PANDA_CONTACT_EMAIL;
 const WHATSAPP_URL = PANDA_WHATSAPP_URL;
 
 const SectionKicker: React.FC<{ children: React.ReactNode }> = ({ children }) => (
@@ -57,6 +58,7 @@ const WHAT_YOU_NEED = [
 ];
 
 const MakeAClaim: React.FC = () => {
+  const contact = usePublicContact();
   const [confirmed, setConfirmed] = useState(false);
 
   const canonical = 'https://pandaprotect.co.uk/make-a-claim/';
@@ -101,7 +103,7 @@ const MakeAClaim: React.FC = () => {
             </div>
 
             <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground mb-3">
-              Making a claim
+              Panda Protect — making a claim
             </h1>
             <p className="text-base sm:text-lg text-muted-foreground mb-6">Simple and supportive.</p>
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl">
@@ -260,11 +262,11 @@ const MakeAClaim: React.FC = () => {
                       Our friendly team can answer any questions before you proceed.
                     </p>
                     <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium text-foreground">
-                      <a href={CLAIMS_PHONE_TEL} className="inline-flex items-center gap-1.5 hover:text-primary transition-colors">
+                      {contact.phones && <a href={CLAIMS_PHONE_TEL} className="inline-flex items-center gap-1.5 hover:text-primary transition-colors">
                         <Phone className="h-4 w-4" />
                         Claims Helpline {CLAIMS_PHONE}
-                      </a>
-                      <a href={`mailto:${CLAIMS_EMAIL}`} className="inline-flex items-center gap-1.5 hover:text-primary transition-colors break-all">
+                      </a>}
+                      <a href={PANDA_CONTACT_MAILTO} className="inline-flex items-center gap-1.5 hover:text-primary transition-colors break-all">
                         <Mail className="h-4 w-4" />
                         {CLAIMS_EMAIL}
                       </a>
@@ -397,7 +399,7 @@ const MakeAClaim: React.FC = () => {
 
             <div className="grid sm:grid-cols-2 gap-4">
               <a
-                href={`mailto:${CLAIMS_EMAIL}`}
+                href={PANDA_CONTACT_MAILTO}
                 className="group rounded-2xl border bg-card p-6 hover:border-primary/40 hover:shadow-md transition-all"
               >
                 <div className="h-10 w-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4">
@@ -422,7 +424,7 @@ const MakeAClaim: React.FC = () => {
               </a>
             </div>
 
-            <div className="mt-6 rounded-2xl bg-green-50 border border-green-200 px-5 py-4 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+            {contact.whatsapp && <div className="mt-6 rounded-2xl bg-green-50 border border-green-200 px-5 py-4 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
               <p className="text-sm sm:text-base text-green-900 font-medium flex-1">
                 Prefer to message? Chat with our team on WhatsApp.
               </p>
@@ -434,7 +436,7 @@ const MakeAClaim: React.FC = () => {
               >
                 WhatsApp Us
               </a>
-            </div>
+            </div>}
           </div>
         </section>
       </main>

@@ -15,7 +15,7 @@ import {
 import { SEOHead } from '@/components/SEOHead';
 import { DealerPublicHeader } from '@/components/dealer/DealerPublicHeader';
 import { WhatsAppIcon } from '@/components/icons/WhatsAppIcon';
-import { PANDA_WHATSAPP_URL } from '@/lib/pandaContact';
+import { PANDA_WHATSAPP_URL, PANDA_CONTACT_EMAIL, PANDA_CONTACT_MAILTO } from '@/lib/pandaContact';
 import { usePublicContact } from '@/lib/publicContact';
 import { CLAIMS_PHONE, CLAIMS_PHONE_TEL } from '@/lib/contactNumbers';
 import { Button } from '@/components/ui/button';
@@ -117,11 +117,11 @@ const ContactUs = () => {
       }
 
       const response = await supabase.functions.invoke('submit-contact', {
-        body: { ...formData, file: fileData },
+        body: { ...formData, file: fileData, brand: 'pandaprotect' },
       });
       if (response.error) throw new Error(response.error.message || 'Unable to send your message');
 
-      toast({ title: 'Message sent', description: 'Thank you. Our team will reply within 1–2 business days.' });
+      toast({ title: 'Message received', description: 'Thank you. Your Panda Protect enquiry has been saved for our contact team.' });
       setFormData({ name: '', email: '', phone: '', message: '' });
       removeFile();
     } catch (error) {
@@ -142,21 +142,19 @@ const ContactUs = () => {
 
     setIsCallbackSubmitting(true);
     try {
-      const { error } = await supabase.from('abandoned_carts').insert({
-        email: `callback_${Date.now()}@callback.temp`,
-        phone: callbackData.phone,
-        full_name: 'Contact page callback request',
-        step_abandoned: 0,
-        contact_status: 'new',
-        contact_notes: `Callback requested from contact page. Preferred time: ${callbackData.preferredTime}`,
-        cart_metadata: { source: 'contact_page', priority: 'urgent', request_type: 'callback' },
+      const { error } = await supabase.functions.invoke('submit-contact', {
+        body: {
+          brand: 'pandaprotect', callback: true, name: 'Contact page callback request',
+          phone: callbackData.phone, message: `Preferred time: ${callbackData.preferredTime}`,
+          source: 'contact_page',
+        },
       });
       if (error) throw error;
       toast({ title: 'Callback requested', description: 'Our team will call you during business hours.' });
       setCallbackData({ phone: '', preferredTime: 'Anytime' });
     } catch (error) {
       console.error('Callback request error:', error);
-      toast({ title: 'Request not sent', description: contact.phones ? 'Please call us on 0330 229 6547.' : 'Please try again, or email support@pandaprotect.co.uk.', variant: 'destructive' });
+      toast({ title: 'Request not sent', description: `Please try again, or email ${PANDA_CONTACT_EMAIL}.`, variant: 'destructive' });
     } finally {
       setIsCallbackSubmitting(false);
     }
@@ -178,9 +176,9 @@ const ContactUs = () => {
         <section className="contact-intro">
           <div className="contact-shell">
             <p className="contact-eyebrow">Contact Us</p>
-            <h1>We're Here to Help</h1>
+            <h1>Panda Protect</h1>
             <p className="contact-lead">
-              Whether you have a question, need to make a claim, or just want to chat about your warranty options — our friendly team is ready to help.
+              Contact our team about your existing warranty or claim. During our relaunch pause, Panda Protect enquiries are handled at {PANDA_CONTACT_EMAIL}. Please include “Panda Protect” and your warranty reference in your message.
             </p>
 
             <div className="contact-channel-grid" style={contact.whatsapp ? undefined : { gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))' }}>
@@ -190,8 +188,8 @@ const ContactUs = () => {
                   <div><h2>Customer support</h2><p>Quotes, cover questions and anything about your policy.</p></div>
                 </div>
                 {contact.phones && <a className="contact-detail-link" href="tel:03302296547"><Phone />0330 229 6547</a>}
-                <a className="contact-detail-link" href="mailto:support@pandaprotect.co.uk"><Mail />support@pandaprotect.co.uk</a>
-                <Button asChild className="contact-action contact-action-orange"><a href="mailto:support@pandaprotect.co.uk">Email us <ArrowRight /></a></Button>
+                <a className="contact-detail-link" href={PANDA_CONTACT_MAILTO}><Mail />{PANDA_CONTACT_EMAIL}</a>
+                <Button asChild className="contact-action contact-action-orange"><a href={PANDA_CONTACT_MAILTO}>Email Panda Protect <ArrowRight /></a></Button>
                 <p className="contact-availability"><Clock3 />{availability}</p>
               </article>
 
@@ -201,7 +199,7 @@ const ContactUs = () => {
                   <div><h2>Claims &amp; repairs</h2><p>Start a claim or check progress with our claims team.</p></div>
                 </div>
                 {contact.phones && <a className="contact-detail-link" href={CLAIMS_PHONE_TEL}><Phone />Claims Helpline {CLAIMS_PHONE}</a>}
-                <a className="contact-detail-link" href="mailto:support@pandaprotect.co.uk?subject=Panda%20Protect%20claim%20help"><Mail />support@pandaprotect.co.uk</a>
+                <a className="contact-detail-link" href={PANDA_CONTACT_MAILTO}><Mail />{PANDA_CONTACT_EMAIL}</a>
                 <Button asChild className="contact-action contact-action-navy"><Link to="/make-a-claim">Make a claim <ArrowRight /></Link></Button>
                 <p className="contact-availability"><Clock3 />{availability}</p>
               </article>
@@ -212,7 +210,7 @@ const ContactUs = () => {
                   <div><h2>WhatsApp</h2><p>Quick question? Message us and we'll be right with you.</p></div>
                 </div>
                 <Button asChild className="contact-action contact-action-green"><a href={PANDA_WHATSAPP_URL} target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={16} /> Start chat <ArrowRight /></a></Button>
-                <a className="contact-email-shortcut" href="mailto:support@pandaprotect.co.uk">Email us</a>
+                <a className="contact-email-shortcut" href={PANDA_CONTACT_MAILTO}>Email us</a>
                 <p className="contact-availability"><Clock3 />Replies during opening hours</p>
               </article>}
             </div>

@@ -4,13 +4,11 @@ import { Mail, MessageCircle, Phone } from 'lucide-react';
 import { OptimizedImage } from '@/components/OptimizedImage';
 import FooterCompanyDetails from '@/components/FooterCompanyDetails';
 import { pandaLogoUrl as pandaProtectLogo } from '@/lib/pandaLogo';
-import { PANDA_WHATSAPP_URL } from '@/lib/pandaContact';
+import { PANDA_WHATSAPP_URL, PANDA_CONTACT_EMAIL, PANDA_CONTACT_MAILTO } from '@/lib/pandaContact';
 import { usePublicContact } from '@/lib/publicContact';
 import { CLAIMS_PHONE, CLAIMS_PHONE_TEL } from '@/lib/contactNumbers';
 
 const SALES_PHONE = '0330 229 6547';
-const CLAIMS_EMAIL = 'claims@pandaprotect.co.uk';
-const SUPPORT_EMAIL = 'support@pandaprotect.co.uk';
 
 const DealerPublicFooter: React.FC = () => {
   const contact = usePublicContact();
@@ -26,8 +24,8 @@ const DealerPublicFooter: React.FC = () => {
                 <Phone /> Call us: {SALES_PHONE}
               </a>
             )}
-            <a href={`mailto:${SUPPORT_EMAIL}`} className="dealer-footer-strip-action">
-              <Mail /> {SUPPORT_EMAIL}
+            <a href={PANDA_CONTACT_MAILTO} className="dealer-footer-strip-action">
+              <Mail /> {PANDA_CONTACT_EMAIL}
             </a>
             {contact.whatsapp && (
               <a
@@ -106,8 +104,7 @@ const DealerPublicFooter: React.FC = () => {
         <div className="dealer-footer-contact-row">
           {contact.phones && <a href="tel:03302296547"><Phone /><span><strong>Sales enquiries</strong>{SALES_PHONE}</span></a>}
           {contact.phones && <a href={CLAIMS_PHONE_TEL}><Phone /><span><strong>Claims helpline</strong>{CLAIMS_PHONE}</span></a>}
-          <a href={`mailto:${CLAIMS_EMAIL}`}><Mail /><span><strong>Contact claims</strong>{CLAIMS_EMAIL}</span></a>
-          <a href={`mailto:${SUPPORT_EMAIL}`}><Mail /><span><strong>Email support</strong>{SUPPORT_EMAIL}</span></a>
+          <a href={PANDA_CONTACT_MAILTO}><Mail /><span><strong>Panda Protect enquiries &amp; claims</strong>{PANDA_CONTACT_EMAIL}</span></a>
         </div>
 
         <FooterCompanyDetails />
