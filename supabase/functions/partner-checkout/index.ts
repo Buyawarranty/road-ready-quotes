@@ -5,6 +5,7 @@ import Stripe from 'https://esm.sh/stripe@14.21.0?target=denonext';
 import { z } from 'npm:zod@3.23.8';
 import { normalizeCheckoutEmail, normalizeCheckoutPlate } from '../_shared/dealerCheckoutDuplicate.ts';
 import { sendPartnerWebhook } from '../_shared/partnerWebhook.ts';
+import { isRelaunchPaused, RELAUNCH_CUSTOMER_MESSAGE, SALES_PAUSED_CODE } from '../_shared/relaunchPause.ts';
 
 const headers = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version', 'Content-Type': 'application/json' };
 const reply = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers });
@@ -32,6 +33,9 @@ Deno.serve(async (req) => {
     const { data: link } = await admin.from('partner_dealers').select('id').eq('partner_id', partner.id).eq('dealer_id', base.data.dealer).maybeSingle();
     const { data: dealer } = await admin.from('dealers').select('id, company_name, name, status').eq('id', base.data.dealer).maybeSingle();
     if (!link || !dealer || dealer.status !== 'active') return reply({ error: 'This seller is not set up for Panda Protect warranties yet.' }, 404);
+
+    // Relaunch pause: answered as a normal reply so the checkout page shows this wording.
+    if (await isRelaunchPaused(admin)) return reply({ error: RELAUNCH_CUSTOMER_MESSAGE, code: SALES_PAUSED_CODE });
 
     const { data: plan } = await admin.from('dealer_admin_plans').select('id, pricing_matrix, coverage_details')
       .eq('is_active', true).contains('pricing_matrix', { brand: 'pandaprotect', version: 'annual-v1' }).single();

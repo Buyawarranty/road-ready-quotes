@@ -19,6 +19,8 @@ import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { EmailClearInput } from '@/components/auth/EmailClearInput';
 import { DEALER_NEW_QUOTE_URL } from '@/lib/dealerJourneyState';
+import { useRelaunchPause, RELAUNCH_SIGNUP_THANKS } from '@/lib/relaunchPause';
+import { RelaunchSignupNotice } from '@/components/dealer/relaunch/RelaunchNotice';
 
 // UK phone — accepts 07xxxxxxxxx, 01/02/03 landlines, +44, spaces/dashes
 const UK_PHONE_RE = /^(\+?44\s?|0)\d{2,5}[\s-]?\d{3,4}[\s-]?\d{3,4}$/;
@@ -49,6 +51,8 @@ const PLAN_LABELS: Record<string, string> = {
 
 const DealerComingSoon = () => {
   const [searchParams] = useSearchParams();
+  const { paused: relaunchPaused } = useRelaunchPause();
+  const thanksMessage = relaunchPaused ? RELAUNCH_SIGNUP_THANKS : 'Thank you — a member of our team will be in touch shortly.';
   const [pendingReg, setPendingReg] = useState(
     searchParams.get('reg')?.trim() ||
     (typeof window !== 'undefined' ? localStorage.getItem('dealerPendingReg') || '' : ''),
@@ -229,7 +233,7 @@ const DealerComingSoon = () => {
       setSubmitted(true);
       setForm(initialForm);
       scrollFormIntoView();
-      toast.success('Thank you — a member of our team will be in touch shortly.');
+      toast.success(thanksMessage);
 
     } catch (err: any) {
       const message = err?.message || 'Something went wrong. Please try again.';
@@ -251,7 +255,7 @@ const DealerComingSoon = () => {
           setSubmitted(true);
           setForm(initialForm);
           scrollFormIntoView();
-          toast.success('Thank you — a member of our team will be in touch shortly.');
+          toast.success(thanksMessage);
 
           return;
         } catch (e: any) {
@@ -412,6 +416,8 @@ const DealerComingSoon = () => {
             Cover vehicles with confidence. Quick quotes, instant setup and fast claims.
           </p>
 
+          {relaunchPaused && <RelaunchSignupNotice className="mx-auto mt-6 max-w-4xl" />}
+
           {/* One card: registration → vehicle → next step */}
           <div className="mx-auto mt-7 max-w-4xl rounded-2xl border border-crm-line bg-card p-4 text-left shadow-sm sm:p-6">
             <span className="mb-1.5 block text-sm font-semibold text-crm-navy">Registration number</span>
@@ -489,7 +495,7 @@ const DealerComingSoon = () => {
                 onClick={revealForm}
                 className="mt-2 inline-flex w-full min-h-[52px] items-center justify-center gap-2 rounded-md border-2 border-crm-navy bg-card px-6 py-3.5 text-base font-bold text-crm-navy shadow-sm transition-colors hover:bg-crm-navy hover:text-card"
               >
-                <Building2 className="h-5 w-5" /> Register your dealership
+                <Building2 className="h-5 w-5" /> {relaunchPaused ? 'Register your interest' : 'Register your dealership'}
               </button>
               <p className="mt-2 text-sm text-muted-foreground">Free sign-up · No setup fees · No contracts</p>
             </div>
@@ -595,7 +601,7 @@ const DealerComingSoon = () => {
                     <Check className="w-9 h-9" strokeWidth={3} />
                   </div>
                   <h3 className="text-2xl font-black text-crm-navy">Thank you — form received.</h3>
-                  <p className="text-muted-foreground">Once we go live, a member of our team will be in touch with you shortly.</p>
+                  <p className="text-muted-foreground">{relaunchPaused ? RELAUNCH_SIGNUP_THANKS : 'Once we go live, a member of our team will be in touch with you shortly.'}</p>
                   <button type="button" className="mt-2 text-sm font-bold text-crm-navy underline underline-offset-4" onClick={() => { try { localStorage.removeItem('pp_dealer_signup_done'); } catch { /* ignore */ } setSubmittedState(false); setForm(initialForm); }}>Register another dealership</button>
                 </div>
               ) : (
@@ -603,7 +609,7 @@ const DealerComingSoon = () => {
                   <div className="text-center">
                     <h2 className="inline-flex items-center justify-center gap-2.5 text-2xl sm:text-[1.75rem] font-black text-crm-navy leading-tight">
                       <span aria-hidden="true" className="w-10 h-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-xl shadow-md shrink-0">🚀</span>
-                      Request dealer access
+                      {relaunchPaused ? 'Register your interest' : 'Request dealer access'}
                     </h2>
                     <p className="text-sm text-muted-foreground mt-2">⚡ Five quick details — no obligation</p>
                   </div>

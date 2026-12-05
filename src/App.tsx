@@ -23,6 +23,7 @@ import { PageViewLogger } from "@/components/PageViewLogger";
 import { SeasonalOfferBanner } from "@/components/SeasonalOfferBanner";
 import StickyNavigation from "@/components/StickyNavigation";
 import DealerComingSoon from "./pages/dealer-portal/DealerComingSoon";
+import { RelaunchGate } from "@/components/dealer/relaunch/RelaunchGate";
 import DealerHome from "./pages/dealer-portal/DealerHome";
 import { Button } from "@/components/ui/button";
 
@@ -423,9 +424,9 @@ const App = () => {
                     {/* Dealer multi-step quote journey */}
                     <Route path="/dealer-portal/quote" element={<DealerQuoteEntry />} />
                     <Route path="/dealer-portal/quote/vehicle" element={<DealerQuoteEntry />} />
-                    <Route path="/dealer-portal/quote/customer" element={<DealerJourneyProvider><DealerJourneyStep2 /></DealerJourneyProvider>} />
-                    <Route path="/dealer-portal/quote/pricing" element={<DealerJourneyProvider><DealerJourneyStep3 /></DealerJourneyProvider>} />
-                    <Route path="/dealer-portal/quote/checkout" element={<DealerJourneyProvider><DealerJourneyStep4 /></DealerJourneyProvider>} />
+                    <Route path="/dealer-portal/quote/customer" element={<RelaunchGate><DealerJourneyProvider><DealerJourneyStep2 /></DealerJourneyProvider></RelaunchGate>} />
+                    <Route path="/dealer-portal/quote/pricing" element={<RelaunchGate><DealerJourneyProvider><DealerJourneyStep3 /></DealerJourneyProvider></RelaunchGate>} />
+                    <Route path="/dealer-portal/quote/checkout" element={<RelaunchGate><DealerJourneyProvider><DealerJourneyStep4 /></DealerJourneyProvider></RelaunchGate>} />
                     <Route path="/dealer-portal/quote/confirmation" element={<DealerJourneyProvider><DealerJourneyStep5 /></DealerJourneyProvider>} />
                     <Route path="/dealer-portal/quote/claim-handling" element={MANAGE_MY_CLAIM_ENABLED ? <DealerJourneyProvider><DealerClaimHandling /></DealerJourneyProvider> : <Navigate to={COMPREHENSIVE_QUOTE_URL} replace />} />
                     <Route path="/dealer-portal/applications" element={<FinanceApplicationsList />} />

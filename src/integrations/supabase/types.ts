@@ -8041,6 +8041,28 @@ export type Database = {
           },
         ]
       }
+      dealer_relaunch_pause: {
+        Row: {
+          enabled: boolean
+          id: number
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          enabled?: boolean
+          id?: number
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          enabled?: boolean
+          id?: number
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
       dealer_trade_terms_acceptances: {
         Row: {
           accepted_at: string

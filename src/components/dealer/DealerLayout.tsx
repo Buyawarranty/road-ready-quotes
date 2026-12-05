@@ -51,6 +51,11 @@ import { WhatsAppIcon } from '@/components/icons/WhatsAppIcon';
 import { PANDA_WHATSAPP_URL } from '@/lib/pandaContact';
 import { SALES_PHONE, SALES_PHONE_TEL } from '@/lib/contactNumbers';
 import { DEALER_NEW_QUOTE_URL } from '@/lib/dealerJourneyState';
+import { useRelaunchPause } from '@/lib/relaunchPause';
+import { RelaunchDealerBanner } from '@/components/dealer/relaunch/RelaunchNotice';
+
+// Pages replaced by the full relaunch notice already carry the message.
+const RELAUNCH_GATED_PATHS = ['/dealer-portal/quote/pricing', '/dealer-portal/quote/customer', '/dealer-portal/quote/checkout'];
 
 interface DealerLayoutProps {
   children: React.ReactNode;
@@ -90,6 +95,7 @@ export const DealerLayout: React.FC<DealerLayoutProps> = ({ children }) => {
   const { isImpersonating, impersonatedDealer, stopImpersonation } = useDealerImpersonation();
   const navigate = useNavigate();
   const location = useLocation();
+  const { paused: relaunchPaused } = useRelaunchPause();
   useEffect(() => {
     if (isImpersonating) return;
     const path = location.pathname;
@@ -451,6 +457,7 @@ export const DealerLayout: React.FC<DealerLayoutProps> = ({ children }) => {
             <button type="button" onClick={() => navigate('/dealer-portal/settings/profile#change-password')} className="rounded-full bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground">Change password</button>
           </div>
         )}
+        {relaunchPaused && !RELAUNCH_GATED_PATHS.some(path => location.pathname.startsWith(path)) && <RelaunchDealerBanner />}
         {children}
       </main>
     </div>

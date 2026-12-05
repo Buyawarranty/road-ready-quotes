@@ -14,6 +14,7 @@
 // All responses JSON. Errors: { error: string, code?: string }.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { isRelaunchPaused, RELAUNCH_DEALER_MESSAGE, SALES_PAUSED_CODE } from "../_shared/relaunchPause.ts";
 
 const corsHeaders: Record<string, string> = {
   "Access-Control-Allow-Origin": "*",
@@ -156,6 +157,8 @@ Deno.serve(async (req) => {
         return json({ warranties: data || [], total: count ?? 0, limit, offset, mode: isTest ? "test" : "live" });
       }
       if (req.method === "POST") {
+        // Relaunch pause: no new warranty is created while it is on.
+        if (await isRelaunchPaused(admin)) return json({ error: RELAUNCH_DEALER_MESSAGE, code: SALES_PAUSED_CODE }, 409);
         const body = await req.json().catch(() => ({}));
         const required = ["customer_name", "vehicle_reg", "plan_type", "warranty_duration"];
         for (const k of required) {

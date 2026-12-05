@@ -1,6 +1,7 @@
 import { resendFetch, polishResend } from "../_shared/emailPolish.ts";
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.3";
+import { isRelaunchPaused } from "../_shared/relaunchPause.ts";
 import { resolveBrand, type Brand } from "../_shared/brand.ts";
 import { splitName, trackKlaviyoEvent } from "../_shared/klaviyo.ts";
 
@@ -215,6 +216,7 @@ serve(async (req) => {
       }
 
       // Acknowledgement email to the trader
+      const relaunchPaused = await isRelaunchPaused(supabase);
       const applicantName = payload.contact_name || payload.dealership_name || "there";
       const applicantHtml = `
         <div style="font-family:Arial,Helvetica,sans-serif;background:#f5f6f8;padding:24px;">
@@ -225,14 +227,14 @@ serve(async (req) => {
             <div style="padding:28px;color:#111827;">
               <h2 style="margin:0 0 16px 0;font-size:20px;color:#1e3a5f;">We've received your interest</h2>
               <p style="line-height:1.6;">Hi ${esc(applicantName)},</p>
-              <p style="line-height:1.6;">Thanks for registering your interest in becoming a ${brand.name} trade partner. Your application has been received and our team is reviewing it now.</p>
+              <p style="line-height:1.6;">Thanks for registering your interest in becoming a ${brand.name} trade partner. ${relaunchPaused ? `We're upgrading ${brand.name} ahead of our relaunch, and your details are safely on our list.` : "Your application has been received and our team is reviewing it now."}</p>
               <div style="background:#f8f9fa;border:1px solid #e9ecef;border-radius:8px;padding:18px;margin:20px 0;font-size:14px;">
                 <div style="padding:4px 0;"><strong>Dealership:</strong> ${esc(payload.dealership_name) || "-"}</div>
                 <div style="padding:4px 0;"><strong>Contact:</strong> ${esc(payload.contact_name) || "-"}</div>
                 <div style="padding:4px 0;"><strong>Email:</strong> ${esc(payload.email_address)}</div>
                 <div style="padding:4px 0;"><strong>Phone:</strong> ${esc(payload.phone_number)}</div>
               </div>
-              <p style="line-height:1.6;">We'll be in touch within 3 to 5 working days to let you know the outcome. If your application is approved you'll receive your dealer portal login details by email.</p>
+              <p style="line-height:1.6;">${relaunchPaused ? "New dealer accounts open again at relaunch. We'll be in touch over the coming months, ahead of relaunch, with your early access to the new dealer portal." : "We'll be in touch within 3 to 5 working days to let you know the outcome. If your application is approved you'll receive your dealer portal login details by email."}</p>
               <p style="line-height:1.6;">Kind regards,<br/>The ${brand.name} Trade Team</p>
             </div>
             <div style="padding:18px 28px;background:#f8f9fa;border-top:1px solid #e9ecef;color:#6b7280;font-size:12px;text-align:center;">
@@ -252,7 +254,7 @@ serve(async (req) => {
           from: `${brand.name} <${brand.helloEmail}>`,
           to: [payload.email_address],
           reply_to: brand.helloEmail,
-          subject: `We've received your ${brand.name} trade application`,
+          subject: relaunchPaused ? `Thanks for your interest in ${brand.name}` : `We've received your ${brand.name} trade application`,
           html: applicantHtml,
         }),
       });

@@ -14,6 +14,7 @@ import { trackDealerCheckoutKlaviyo } from '../_shared/klaviyoDealer.ts';
 import { dealerQuoteCheckoutError } from '../_shared/dealerQuoteStatus.ts';
 import { waitForDealerFreeNotification } from '../_shared/dealerFreeNotification.ts';
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
+import { isRelaunchPaused, RELAUNCH_DEALER_MESSAGE, SALES_PAUSED_CODE } from '../_shared/relaunchPause.ts';
 
 interface VehiclePayload {
   reg: string;
@@ -120,6 +121,14 @@ Deno.serve(async (req: Request) => {
     if (dealerErr || !dealer || dealer.user_id !== user.id || dealer.status !== 'active') {
       return new Response(JSON.stringify({ error: 'Dealer not authorized' }), {
         status: 403,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    // Relaunch pause: no new warranty (paid, invoiced or free) is started while it is on.
+    if (await isRelaunchPaused(adminClient)) {
+      return new Response(JSON.stringify({ error: RELAUNCH_DEALER_MESSAGE, code: SALES_PAUSED_CODE }), {
+        status: 409,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }

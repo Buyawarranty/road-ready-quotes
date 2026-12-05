@@ -135,3 +135,5 @@
 - [x] Point every WhatsApp contact point on the site at the new chat address (https://wa.me/message/I5OUGLJ7XTMOA1): homepage hero card and closing band, Contact Us card, header and footer, help bubble, sticky nav, support pop-up, staff login and all warranty landing pages, with a green icon button style; 335 tests pass and phone/desktop checks confirm the buttons.
 - [x] Testing section in admin: create test dealers, list test sales/customers and use genuine Stripe test-card checkout instead of the manual Mark as paid action.
 - [x] Add a clearly labelled Download button beside Copy guide / Export guide (PDF) on the Partners page, saving the same guide PDF.
+
+- [x] Relaunch pause: Super Admin switch (Admin dashboard, Credit authorisations), sign-up becomes "register your interest" with the relaunch message, signed-in dealers see the relaunch notice instead of the new-quote journey, and dealer checkout, partner checkout and the dealer API refuse new warranties on the server. Pause switched ON 5 Dec 2026. Sign-up page checked on desktop and phone; the signed-in dealer notice and checkout refusal still need a real dealer sign-in after publishing.
