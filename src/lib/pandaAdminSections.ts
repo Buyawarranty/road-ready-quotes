@@ -24,6 +24,7 @@ export const PANDA_SECTION_ORDER: { id: string; label: string; description: stri
   { id: 'document-mapping', label: 'Document mapping', description: 'Which documents go with each plan' },
   { id: 'plans', label: 'Terms & conditions', description: 'Warranty terms versions' },
   { id: 'emails', label: 'Email hub', description: 'Emails sent to dealers and customers' },
+  { id: 'footer-settings', label: 'Footer settings', description: 'Show or hide the entire public footer · Changes are Super Admin only' },
   { id: 'feature-flags', label: 'Feature switches', description: 'Turn features such as Manage My Claim on or off' },
   { id: 'cyber-security', label: 'Cyber security', description: 'Planned data-protection requirements · Admin and Super Admin only' },
   { id: 'user-permissions', label: 'User permissions', description: 'Staff access' },
@@ -63,5 +64,5 @@ export const PANDA_BRAND = 'pandaprotect';
 export const BDM_ROLE_TABS = ['bdm-contacts', 'bdm-allocation', 'staff-hub', 'timesheets', 'account'];
 /** Default sections for the Manager job: most CRM views, but no staff access, pricing or system settings. */
 export const MANAGER_ROLE_TABS = PANDA_SECTION_ORDER.map((s) => s.id).filter(
-  (id) => !['user-permissions', 'trader-pricing', 'discount-codes', 'feature-flags', 'plans', 'document-mapping', 'analytics', 'partners', 'cyber-security', 'testing'].includes(id),
+  (id) => !['user-permissions', 'trader-pricing', 'discount-codes', 'feature-flags', 'plans', 'document-mapping', 'analytics', 'partners', 'cyber-security', 'testing', 'footer-settings'].includes(id),
 );

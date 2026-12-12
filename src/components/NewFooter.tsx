@@ -1,10 +1,13 @@
 
 import React from 'react';
+import { usePublicContact } from '@/lib/publicContact';
 import { Phone, Mail, BookOpen, X, LogIn } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import FooterCompanyDetails from './FooterCompanyDetails';
 
 const NewFooter = () => {
+  const contact = usePublicContact();
+  if (!contact.footer) return null;
   return (
     <div className="bg-white border-t border-gray-200">
       <div className="max-w-6xl mx-auto px-4">

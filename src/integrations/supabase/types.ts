@@ -12374,6 +12374,7 @@ export type Database = {
       }
       public_contact_settings: {
         Row: {
+          footer_enabled: boolean
           id: number
           phones_enabled: boolean
           updated_at: string
@@ -12382,6 +12383,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          footer_enabled?: boolean
           id?: number
           phones_enabled?: boolean
           updated_at?: string
@@ -12389,6 +12391,7 @@ export type Database = {
           whatsapp_enabled?: boolean
         }
         Update: {
+          footer_enabled?: boolean
           id?: number
           phones_enabled?: boolean
           updated_at?: string

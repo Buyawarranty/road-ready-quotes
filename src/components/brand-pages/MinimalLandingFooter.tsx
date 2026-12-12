@@ -1,7 +1,10 @@
 import React from 'react';
+import { usePublicContact } from '@/lib/publicContact';
 import { Phone, Mail } from 'lucide-react';
 
 const MinimalLandingFooter: React.FC = () => {
+  const contact = usePublicContact();
+  if (!contact.footer) return null;
   return (
     <footer className="bg-gray-100 py-6">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

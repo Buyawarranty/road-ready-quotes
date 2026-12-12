@@ -1,3 +1,5 @@
+import { canAccessFooterSettings } from '@/lib/publicContact';
+import PublicContactSettings from '@/components/dealer-admin/PublicContactSettings';
 import BdmAllocationTab from '@/components/admin/bdm/BdmAllocationTab';
 import { AdminTableSortingScope } from '@/components/ui/table-sorting';
 import { canManageDealerPromos } from '@/lib/dealerPromoAccess';
@@ -192,6 +194,7 @@ const LIVE_CALLS_ALWAYS_ALLOWED_ROLES = new Set(['sales', 'sales_lead', 'sales_m
 
 const isTabAllowedForRole = (rawTab: string, role: string | null, permissions?: Record<string, boolean> | null) => {
   const tab = canonicalTabId(rawTab);
+  if (tab === 'footer-settings') return canAccessFooterSettings(role, permissions);
   if (tab === 'analytics') return canAccessSalesAnalytics(role, permissions);
   if (tab === 'partners') return canManagePartners(role, permissions);
   if (tab === 'discount-codes') return canManageDealerPromos(role);
@@ -994,6 +997,10 @@ const AdminDashboard = () => {
           );
         }
         return <AttributionSettingsTab />;
+      case 'footer-settings':
+        return canAccessFooterSettings(effectiveUserRole, effectiveUserPermissions)
+          ? <div className="max-w-3xl"><PublicContactSettings footerOnly /></div>
+          : <p role="alert">Access denied</p>;
       case 'feature-flags':
         if (effectiveUserRole !== 'super_admin' && effectiveUserRole !== 'admin') {
           return (

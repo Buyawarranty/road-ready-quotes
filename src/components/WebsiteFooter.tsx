@@ -42,6 +42,8 @@ const WebsiteFooter = () => {
   const isTradersFaq = path === '/faq/traders';
   const hideCtaSection = pagesWithOwnCTA.includes(location.pathname) || isTradersFaq || isDealerRoute;
 
+  if (!contact.footer) return null;
+
   return (
     <div className={`relative ${usePublicStaticStyle ? 'public-static-footer' : ''}`}>
       {/* CTA Section */}

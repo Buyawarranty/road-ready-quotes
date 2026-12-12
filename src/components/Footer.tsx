@@ -1,10 +1,13 @@
 
 import React from 'react';
+import { usePublicContact } from '@/lib/publicContact';
 import { Phone, Mail, Facebook, Instagram } from 'lucide-react';
 import { X } from 'lucide-react';
 import FooterCompanyDetails from './FooterCompanyDetails';
 
 const Footer = () => {
+  const contact = usePublicContact();
+  if (!contact.footer) return null;
   return (
     <div className="px-4 pb-4">
       <footer className="bg-[#2c5282] text-white relative overflow-hidden rounded-3xl w-4/5 mx-auto">

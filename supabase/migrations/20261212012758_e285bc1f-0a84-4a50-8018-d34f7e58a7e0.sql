@@ -1,0 +1,1 @@
+ALTER TABLE public.public_contact_settings ADD COLUMN footer_enabled boolean NOT NULL DEFAULT false;

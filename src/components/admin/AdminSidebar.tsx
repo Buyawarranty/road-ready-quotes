@@ -1,3 +1,4 @@
+import { canAccessFooterSettings } from '@/lib/publicContact';
 import { PendingSignupBadge } from '@/components/admin/PendingSignups';
 import { PendingCancellationBadge } from '@/components/admin/PendingCancellationBadge';
 import { canManageDealerPromos } from '@/lib/dealerPromoAccess';
@@ -451,6 +452,12 @@ export const defaultTabs: Tab[] = [
     description: 'Control how leads are tagged Organic / Google / Facebook'
   },
   {
+    id: 'footer-settings',
+    label: 'Footer settings',
+    icon: Settings,
+    description: 'Show or hide the public footer'
+  },
+  {
     id: 'feature-flags',
     label: 'Feature Flags',
     icon: Settings,
@@ -812,6 +819,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ activeTab, onTabChan
   const filterRestricted = (tabs: Tab[]) => pandaize(filterRestrictedRaw(tabs));
   const filterRestrictedRaw = (tabs: Tab[]) => {
     const withPerms = applyExplicitPermissionOverrides(tabs)
+      .filter(tab => tab.id !== 'footer-settings' || canAccessFooterSettings(userRole, userPermissions))
       .filter(tab => tab.id !== 'discount-codes' || canManageDealerPromos(userRole))
       .filter(tab => tab.id !== 'analytics' || canAccessSalesAnalytics(userRole, userPermissions))
       .filter(tab => tab.id !== 'partners' || canManagePartners(userRole, userPermissions));

@@ -12,6 +12,7 @@ const SALES_PHONE = '0330 229 6547';
 
 const DealerPublicFooter: React.FC = () => {
   const contact = usePublicContact();
+  if (!contact.footer) return null;
   return (
     <footer className="dealer-public-footer">
       <div className="dealer-footer-shell">
